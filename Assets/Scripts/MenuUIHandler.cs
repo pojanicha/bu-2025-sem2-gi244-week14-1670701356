@@ -14,6 +14,9 @@ public class MenuUIHandler : MonoBehaviour
 
     public void NewColorSelected(Color color)
     {
+
+        Debug.Log("color : " + color);
+        MainManager.GetInstance().TeamColor = color;
         // add code here to handle when a color is selected
     }
 
@@ -22,25 +25,33 @@ public class MenuUIHandler : MonoBehaviour
         ColorPicker.Init();
         //this will call the NewColorSelected function when the color picker have a color button clicked.
         ColorPicker.onColorChanged += NewColorSelected;
+        ColorPicker.SelectColor(MainManager.GetInstance().TeamColor);
     }
 
     public void StartNew()
     {
-
+        SceneManager.LoadScene("Main");
     }
 
     public void Exit()
     {
+#if UNITY_EDITOR
+        EditorApplication.ExitPlaymode();
+
+#else
+        Application.Quit();
+#endif
 
     }
 
     public void SaveColorClicked()
     {
-
+        MainManager.GetInstance().SaveColor();
     }
 
     public void LoadColorClicked()
     {
-
+        MainManager.GetInstance().LoadColor();
+        ColorPicker.SelectColor(MainManager.GetInstance().TeamColor);
     }
 }
